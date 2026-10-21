@@ -25,12 +25,13 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:golden-dream-j1@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20260827T200000
-DTEND;TZID=America/Santiago:20260827T213000
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20260903T200000
+DTEND;TZID=America/Santiago:20260903T213000
 SUMMARY:Golden Dream vs The British Queens
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp\nJornada 1\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
@@ -47,12 +48,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-dream-j2@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20260903T210000
-DTEND;TZID=America/Santiago:20260903T223000
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20260910T210000
+DTEND;TZID=America/Santiago:20260910T223000
 SUMMARY:Golden Dream vs Pedro Pé
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp\nJornada 2\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
@@ -69,12 +71,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-dream-j3@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20260910T200000
-DTEND;TZID=America/Santiago:20260910T213000
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20260924T200000
+DTEND;TZID=America/Santiago:20260924T213000
 SUMMARY:Golden Dream vs Golden Power
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp\nJornada 3\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
@@ -91,56 +94,59 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-dream-j4@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20260924T210000
-DTEND;TZID=America/Santiago:20260924T223000
-SUMMARY:Golden Dream vs Les Guerrieres
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20261001T210000
+DTEND;TZID=America/Santiago:20261001T223000
+SUMMARY:Les Guerrieres vs Golden Dream
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp\nJornada 4\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Golden Dream vs Les Guerrieres mañana
+DESCRIPTION:Les Guerrieres vs Golden Dream mañana
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
-DESCRIPTION:Golden Dream vs Les Guerrieres en 2 horas
+DESCRIPTION:Les Guerrieres vs Golden Dream en 2 horas
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-dream-j5@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20261001T200000
-DTEND;TZID=America/Santiago:20261001T213000
-SUMMARY:Golden Dream vs Osas de Ossó
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20261015T200000
+DTEND;TZID=America/Santiago:20261015T213000
+SUMMARY:Osas de Ossó vs Golden Dream
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp\nJornada 5\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Golden Dream vs Osas de Ossó mañana
+DESCRIPTION:Osas de Ossó vs Golden Dream mañana
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
-DESCRIPTION:Golden Dream vs Osas de Ossó en 2 horas
+DESCRIPTION:Osas de Ossó vs Golden Dream en 2 horas
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-dream-j6@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20261008T210000
-DTEND;TZID=America/Santiago:20261008T223000
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20261022T210000
+DTEND;TZID=America/Santiago:20261022T223000
 SUMMARY:Golden Dream vs SNM Queens
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp\nJornada 6\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
@@ -157,12 +163,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-dream-j7@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20261015T200000
-DTEND;TZID=America/Santiago:20261015T213000
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20261029T200000
+DTEND;TZID=America/Santiago:20261029T213000
 SUMMARY:Golden Dream vs Las Juanas
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp\nJornada 7\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-dream.webp

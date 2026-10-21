@@ -25,78 +25,82 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:golden-power-j1@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20260827T210000
-DTEND;TZID=America/Santiago:20260827T223000
-SUMMARY:Golden Power vs SNM Queens
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20260903T210000
+DTEND;TZID=America/Santiago:20260903T223000
+SUMMARY:SNM Queens vs Golden Power
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp\nJornada 1\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Golden Power vs SNM Queens mañana
+DESCRIPTION:SNM Queens vs Golden Power mañana
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
-DESCRIPTION:Golden Power vs SNM Queens en 2 horas
+DESCRIPTION:SNM Queens vs Golden Power en 2 horas
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-power-j2@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20260903T200000
-DTEND;TZID=America/Santiago:20260903T213000
-SUMMARY:Golden Power vs The British Queens
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20260910T200000
+DTEND;TZID=America/Santiago:20260910T213000
+SUMMARY:The British Queens vs Golden Power
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp\nJornada 2\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Golden Power vs The British Queens mañana
+DESCRIPTION:The British Queens vs Golden Power mañana
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
-DESCRIPTION:Golden Power vs The British Queens en 2 horas
+DESCRIPTION:The British Queens vs Golden Power en 2 horas
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-power-j3@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20260910T200000
-DTEND;TZID=America/Santiago:20260910T213000
-SUMMARY:Golden Power vs Golden Dream
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20260924T200000
+DTEND;TZID=America/Santiago:20260924T213000
+SUMMARY:Golden Dream vs Golden Power
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp\nJornada 3\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Golden Power vs Golden Dream mañana
+DESCRIPTION:Golden Dream vs Golden Power mañana
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
-DESCRIPTION:Golden Power vs Golden Dream en 2 horas
+DESCRIPTION:Golden Dream vs Golden Power en 2 horas
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-power-j4@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20260924T200000
-DTEND;TZID=America/Santiago:20260924T213000
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20261001T200000
+DTEND;TZID=America/Santiago:20261001T213000
 SUMMARY:Golden Power vs Osas de Ossó
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp\nJornada 4\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
@@ -113,34 +117,36 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-power-j5@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20261001T210000
-DTEND;TZID=America/Santiago:20261001T223000
-SUMMARY:Golden Power vs Las Juanas
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20261015T200000
+DTEND;TZID=America/Santiago:20261015T213000
+SUMMARY:Las Juanas vs Golden Power
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp\nJornada 5\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Golden Power vs Las Juanas mañana
+DESCRIPTION:Las Juanas vs Golden Power mañana
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
-DESCRIPTION:Golden Power vs Las Juanas en 2 horas
+DESCRIPTION:Las Juanas vs Golden Power en 2 horas
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-power-j6@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20261008T200000
-DTEND;TZID=America/Santiago:20261008T213000
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20261022T210000
+DTEND;TZID=America/Santiago:20261022T223000
 SUMMARY:Golden Power vs Pedro Pé
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp\nJornada 6\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
@@ -157,12 +163,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:golden-power-j7@golden-moms
-DTSTAMP:20260812T120000Z
-DTSTART;TZID=America/Santiago:20261015T210000
-DTEND;TZID=America/Santiago:20261015T223000
+DTSTAMP:20261021T120000Z
+SEQUENCE:1
+DTSTART;TZID=America/Santiago:20261029T210000
+DTEND;TZID=America/Santiago:20261029T223000
 SUMMARY:Golden Power vs Les Guerrieres
 DESCRIPTION:Wonder Moms Cup Clausura 2026\nLogo del equipo: https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp\nJornada 7\nHorario de Chile\n\nDuración referencial: 90 minutos. Puedes editarla.
-LOCATION:Lugar por confirmar
+LOCATION:Zapping Sport Center - Club Palestino
 URL:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power-calendario.html
 IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/webp:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
 ATTACH;VALUE=URI:https://nmillana.github.io/GoldenMoms2/calendarios/golden-power.webp
