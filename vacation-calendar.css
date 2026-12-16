@@ -1,0 +1,84 @@
+.vac-planner {display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:18px;padding-bottom:24px;color:#102342;}
+.vac-planner .vac-header {padding:8px 0 2px;background:none;color:#102342;border-radius:0;}
+.vac-planner .vac-eyebrow {font-size:10px;letter-spacing:.13em;font-weight:800;color:#4c741f;}
+.vac-planner .vac-header h2 {font:900 clamp(24px,4vw,34px)/1.2 var(--font-head);margin:5px 0;}
+.vac-planner .vac-header p {color:#53627a;}
+.vac-planner .vac-toolbar {display:flex;gap:12px;align-items:end;flex-wrap:wrap;}
+.vac-planner .vac-toolbar label {flex:1 1 170px;display:grid;gap:5px;font-size:12px;font-weight:700;}
+.vac-planner .input {width:100%;min-width:0;min-height:44px;background:#fff;color:#102342;}
+.vac-planner .btn {min-height:44px;white-space:normal;}
+.vac-planner button:disabled {opacity:.45;cursor:default;}
+.vac-planner :is(button,select,input,summary,[tabindex]):focus-visible {outline:3px solid #2575e6;outline-offset:3px;}
+.vac-planner .vac-legend {display:flex;flex-wrap:wrap;gap:10px 18px;font-size:12px;padding:12px 14px;background:#eef2f7;border-radius:12px;}
+.vac-planner .vac-legend>span {display:inline-flex;align-items:center;gap:6px;}
+.vac-planner .vac-dot {display:inline-block;width:12px;height:12px;border-radius:4px;flex-shrink:0;}
+.vac-planner .vac-available {background:#c6f788;color:#193b10;border-color:#b0da83;}
+.vac-planner .vac-vacation {background:#ffd0c8;color:#7c302a;border-color:#edafa5;}
+.vac-planner .vac-unknown {background:#f5f7fa;color:#58677a;border-color:#dce2e9;}
+.vac-planner .vac-dot.vac-available {background:#94e835;}
+.vac-planner .vac-dot.vac-vacation {background:#ff9687;}
+.vac-planner .vac-dot.vac-unknown {background:#d6dce5;}
+.vac-planner .vac-event-dot {background:#e8f2ff;border:2px solid #2873d8;}
+.vac-planner .vac-card {padding:20px;min-width:0;background:#fff;border:1px solid #e1e7ef;border-radius:18px;box-shadow:0 2px 5px #10234206;}
+.vac-planner .vac-card h3 {font:900 20px var(--font-head);color:#102342;}
+.vac-planner .vac-card-head {margin-bottom:10px;}
+.vac-planner .vac-card-head p {font-size:13px;color:#53627a;}
+.vac-planner .vac-help {font-size:12px;line-height:1.6;color:#59677c;margin:10px 0 0;}
+.vac-planner .vac-calendar-layout {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(265px,1fr);gap:18px;align-items:start;}
+.vac-planner .vac-calendar {padding:0;overflow:hidden;}
+.vac-planner .vac-month-nav {display:grid;grid-template-columns:48px 1fr 48px;align-items:center;min-height:64px;background:linear-gradient(110deg,#102342,#1c3b65);color:#fff;}
+.vac-planner .vac-month-nav h3 {font:900 clamp(18px,3vw,25px) var(--font-head);color:#fff;text-align:center;}
+.vac-planner :is(.vac-month-nav,.vac-detail) h3::first-letter {text-transform:uppercase;}
+.vac-planner .vac-month-nav button {background:none;border:0;color:#fff;font-size:35px;line-height:1;min-width:44px;min-height:48px;}
+.vac-planner .vac-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:12px;}
+.vac-planner .vac-weekday {text-align:center;font-weight:800;font-size:12px;padding:7px 0;color:#263c59;background:#edf1f6;border-radius:5px;}
+.vac-planner .vac-day {min-width:0;min-height:89px;border:1px solid #dce2e9;border-radius:9px;display:flex;align-items:center;flex-direction:column;gap:3px;padding:6px 2px;font-family:var(--font-head);cursor:pointer;}
+.vac-planner .vac-day-number {font-size:21px;line-height:1.1;font-weight:900;color:#102342;}
+.vac-planner .vac-day-count {font-size:11px;font-weight:800;margin-top:auto;color:#30405a;}
+.vac-planner .vac-day small {font-size:10px;line-height:1.1;}
+.vac-planner .vac-day.has-event {border-color:#2873d8;}
+.vac-planner .vac-day.is-selected {box-shadow:inset 0 0 0 2px #102342;border-color:#102342;}
+.vac-planner .vac-day:hover {filter:brightness(.97);}
+.vac-planner .vac-event {display:block;max-width:100%;border-radius:4px;padding:1px 3px;background:#d8eaff;color:#173e72;font-size:10px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vac-planner .vac-event.is-training {background:#a9ee57;color:#183600;}
+.vac-planner .vac-calendar>.vac-help {padding:0 14px 14px;}
+.vac-planner .vac-detail h3 {margin:5px 0 14px;}
+.vac-planner .vac-event-detail {padding:9px 12px;margin:8px 0;border-radius:8px;background:#e8f2ff;color:#173e72;font-weight:800;font-size:13px;}
+.vac-planner .vac-event-detail.is-training {background:#effbdc;color:#294a15;}
+.vac-planner .vac-big-count {display:flex;align-items:center;gap:12px;margin:16px 0;}
+.vac-planner .vac-big-count strong {font:900 48px/1 var(--font-head);color:#345d14;}
+.vac-planner .vac-big-count span {max-width:150px;font-weight:700;font-size:14px;}
+.vac-planner .vac-bar {display:flex;overflow:hidden;height:12px;border-radius:8px;background:#edf1f6;margin-bottom:20px;}
+.vac-planner .vac-bar .vac-available {background:#94e835;}
+.vac-planner .vac-bar .vac-vacation {background:#ff9687;}
+.vac-planner .vac-bar .vac-unknown {background:#d6dce5;}
+.vac-planner .vac-day-groups {display:grid;gap:16px;}
+.vac-planner .vac-day-groups h4 {display:flex;gap:7px;align-items:center;font-size:12px;margin-bottom:7px;}
+.vac-planner .vac-day-groups h4>span {margin-left:auto;font-size:14px;}
+.vac-planner .vac-aliases {display:flex;flex-wrap:wrap;gap:5px;}
+.vac-planner .vac-aliases>span {padding:3px 9px;border-radius:20px;background:#f0f3f7;font-size:12px;overflow-wrap:anywhere;}
+.vac-planner .vac-aliases>small {color:#677488;}
+.vac-planner .vac-editor fieldset {border:0;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:12px;align-items:end;min-width:0;}
+.vac-planner .vac-editor label {display:grid;gap:5px;font-size:12px;font-weight:700;min-width:0;}
+.vac-planner .vac-editor .btn.p {background:#b4f05e;color:#173800;border-color:#a0d94f;font-weight:800;}
+.vac-planner .vac-fill {margin-top:14px;font-size:12px;background:#f3f9eb;color:#345d14;}
+.vac-planner .vac-ranges {margin:14px 0;display:grid;gap:8px;}
+.vac-planner .vac-range-row {display:flex;gap:12px;align-items:start;padding:8px 0;border-bottom:1px solid #edf0f5;font-size:13px;}
+.vac-planner .vac-range-row>strong {width:110px;flex-shrink:0;overflow-wrap:anywhere;}
+.vac-planner .vac-range-row>span {display:flex;flex-wrap:wrap;gap:5px;}
+.vac-planner .vac-range-chip {display:inline-block;background:#ffe3dd;color:#7c302a;padding:3px 9px;border-radius:12px;font-size:12px;}
+.vac-planner .vac-matrix>summary {cursor:pointer;font-size:13px;font-weight:800;color:#173e72;padding:10px 0;}
+.vac-planner .vac-table-scroll {position:relative;width:100%;max-width:100%;max-height:440px;overflow:auto;border:1px solid #dce2e9;border-radius:10px;margin-top:10px;}
+.vac-planner table {border-collapse:separate;border-spacing:3px;width:max-content;min-width:100%;font-size:12px;}
+.vac-planner :is(td,th) {min-width:32px;text-align:center;padding:7px 4px;border-radius:3px;}
+.vac-planner th {background:#eef2f7;font-weight:800;}
+.vac-planner thead th {position:sticky;top:0;z-index:1;}
+.vac-planner tr>th:first-child {position:sticky;left:0;width:110px;min-width:110px;max-width:110px;text-align:left;overflow:hidden;text-overflow:ellipsis;z-index:2;background:#f4f6fa;}
+.vac-planner thead th:first-child {z-index:3;}
+.vac-planner td.is-selected {box-shadow:inset 0 0 0 1px #102342;}
+.vac-planner .vac-message {padding:14px;border-radius:10px;font-size:13px;background:#edf3fb;color:#304c76;}
+.vac-planner .vac-error {background:#fff0ec;color:#913b30;}
+.vac-planner .vac-success {background:#effbdc;color:#345d14;}
+.vac-planner #vacFeedback:empty {display:none;}
+@media(max-width:860px){.vac-planner .vac-calendar-layout{grid-template-columns:1fr;}.vac-planner .vac-editor fieldset{grid-template-columns:1fr 1fr;}.vac-planner .vac-day{min-height:82px;}}
+@media(max-width:420px){.vac-planner{gap:14px;}.vac-planner .vac-card{padding:16px;}.vac-planner .vac-calendar{padding:0;}.vac-planner .vac-grid{gap:3px;padding:8px;}.vac-planner .vac-day{min-height:76px;border-radius:7px;}.vac-planner .vac-day-number{font-size:19px;}.vac-planner .vac-day-count{font-size:9px;}.vac-planner .vac-day small{font-size:9px;}.vac-planner .vac-event{font-size:8px;padding:1px 2px;}.vac-planner .vac-toolbar label{flex-basis:140px;}.vac-planner .vac-legend{gap:8px 12px;font-size:11px;}.vac-planner .vac-range-row>strong{width:80px;}.vac-planner .vac-editor .btn.p{width:100%;}}
