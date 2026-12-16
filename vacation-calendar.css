@@ -20,6 +20,7 @@
 .vac-planner .vac-dot.vac-unknown {background:#d6dce5;}
 .vac-planner .vac-event-dot {background:#e8f2ff;border:2px solid #2873d8;}
 .vac-planner .vac-training-dot {background:#d9f4b7;border:2px solid #659d22;}
+.vac-planner .vac-day-off-dot {background:#c5cbd3;}
 .vac-planner .vac-card {padding:20px;min-width:0;background:#fff;border:1px solid #e1e7ef;border-radius:18px;box-shadow:0 2px 5px #10234206;}
 .vac-planner .vac-card h3 {font:900 20px var(--font-head);color:#102342;}
 .vac-planner .vac-card-head {margin-bottom:10px;}
@@ -39,13 +40,14 @@
 .vac-planner .vac-day small {font-size:10px;line-height:1.1;}
 .vac-planner .vac-day.has-event {border-color:#2873d8;}
 .vac-planner .vac-day.has-training {border-color:#659d22;}
+.vac-planner .vac-day.is-day-off {background:#e1e4e8;color:#526070;border-color:#bfc7d1;}
 .vac-planner .vac-day.is-selected {box-shadow:inset 0 0 0 2px #102342;border-color:#102342;}
 .vac-planner .vac-day:hover {filter:brightness(.97);}
 .vac-planner .vac-event {display:block;max-width:100%;border-radius:4px;padding:1px 3px;background:#d8eaff;color:#173e72;font-size:10px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .vac-planner .vac-event.is-training {background:#a9ee57;color:#183600;}
-.vac-planner .vac-holiday {display:block;max-width:100%;padding:1px 3px;border-radius:4px;background:#fff0cf;color:#76510e;font-size:9px;font-weight:800;}
+.vac-planner .vac-holiday {display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:1px 3px;border-radius:4px;background:#cbd1d9;color:#414b5a;font-size:9px;font-weight:800;}
 .vac-planner .vac-training-note {padding:12px 14px 0;font-size:12px;color:#52637b;line-height:1.5;}
-.vac-planner .vac-holiday-detail {margin:8px 0;padding:9px 12px;border-radius:8px;background:#fff5df;color:#76510e;font-size:13px;}
+.vac-planner .vac-holiday-detail {margin:8px 0;padding:9px 12px;border-radius:8px;background:#e1e4e8;color:#414b5a;font-size:13px;}
 .vac-planner .vac-calendar>.vac-help {padding:0 14px 14px;}
 .vac-planner .vac-detail h3 {margin:5px 0 14px;}
 .vac-planner .vac-event-detail {padding:9px 12px;margin:8px 0;border-radius:8px;background:#e8f2ff;color:#173e72;font-weight:800;font-size:13px;}
@@ -98,6 +100,7 @@ body.vac-day-open {overflow:hidden;}
 .vac-day-dialog #vacQuickHint {font-size:13px;color:#52637b;}
 .vac-day-dialog .vac-quick-training {margin:12px 0;padding:10px 12px;border-radius:9px;background:#effbdc;font-size:13px;color:#294a15;}
 .vac-day-dialog .vac-quick-training span {display:block;font-size:12px;line-height:1.5;margin-top:3px;}
+.vac-day-dialog .vac-quick-day-off {margin:12px 0;padding:10px 12px;border-radius:9px;background:#e1e4e8;color:#414b5a;font-size:13px;}
 .vac-day-dialog .vac-current-status {font-size:12px;margin:16px 0;padding:10px 12px;background:#f2f5f9;border-radius:9px;}
 .vac-day-dialog .vac-quick-actions {display:grid;gap:12px;}
 .vac-day-dialog .vac-quick-choice {display:flex;align-items:center;gap:15px;text-align:left;min-height:80px;padding:14px 18px;border:2px solid transparent;border-radius:14px;color:#102342;font:800 19px var(--font-head);}

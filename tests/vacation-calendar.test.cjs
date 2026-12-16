@@ -153,14 +153,29 @@ async function browserTests(){
     assert.deepEqual([...pages].sort((a,b)=>a-b),[0,1000,2000]);
     assert.equal(await page.locator('#vacationPlanner input[type=password]').count(),0);
     assert.equal(await page.locator('#v-dash').isVisible(),false);
-    // Training planning: Tuesdays/Thursdays, excluding national summer holidays.
+    // Training planning excludes national holidays, Christmas Eve and New Year's Eve.
     const decemberTraining=await page.locator('[data-vac-day][data-training="true"]').count();
-    assert.equal(decemberTraining,9);
+    assert.equal(decemberTraining,7);
     assert.equal(await page.locator('[data-vac-day="2026-12-08"]').getAttribute('data-training'),'false');
     assert.equal(await page.locator('[data-vac-day="2026-12-08"] .vac-event.is-training').count(),0);
     assert.equal(await page.locator('[data-vac-day="2026-12-08"] .vac-holiday').textContent(),'Feriado');
     assert.equal(await page.locator('[data-vac-day="2026-12-25"] .vac-holiday').textContent(),'Feriado');
-    for(const day of ['2026-12-24','2026-12-31'])assert.equal(await page.locator(`[data-vac-day="${day}"]`).getAttribute('data-training'),'true');
+    for(const day of ['2026-12-08','2026-12-24','2026-12-25','2026-12-31']){
+      const cell=page.locator(`[data-vac-day="${day}"]`);
+      assert.equal(await cell.getAttribute('data-training'),'false');
+      assert.equal(await cell.locator('.vac-event.is-training').count(),0);
+      assert.equal(await cell.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(225, 228, 232)');
+    }
+    assert.equal(saveCalls,0); // styling/exclusions never change availability
+    assert.equal(await page.locator('[data-vac-day="2026-12-24"] .vac-holiday').getAttribute('title'),'Nochebuena');
+    assert.equal(await page.locator('[data-vac-day="2026-12-31"] .vac-holiday').getAttribute('title'),'Fin de año');
+    if(process.env.VAC_SCREENSHOT)await page.locator('.vac-calendar').screenshot({path:process.env.VAC_SCREENSHOT.replace('.png','-december.png')});
+    await page.locator('[data-vac-day="2026-12-24"]').click();
+    assert.match(await page.locator('.vac-quick-day-off').textContent(),/Nochebuena.*Sin entrenamiento/);
+    assert.equal(await page.locator('#vacDayAvailable').getAttribute('aria-pressed'),'true');
+    await page.locator('#vacDayUnavailable').click();await page.locator('.vac-success').waitFor();
+    assert.equal(rows.find(row=>row.player_id===ids[0]&&row.day==='2026-12-24').status,'vacation');
+    assert.equal(await page.locator('[data-vac-day="2026-12-24"]').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(225, 228, 232)');
     await page.locator('[data-vac-day="2026-12-08"]').click();
     assert.equal(await page.locator('.vac-quick-training').count(),0);
     assert.match(await page.locator('.vac-holiday-detail').textContent(),/Inmaculada Concepción/);
@@ -170,11 +185,12 @@ async function browserTests(){
     assert.equal(januaryTraining,8);
     assert.equal(await page.locator('[data-vac-day="2027-01-01"]').getAttribute('data-training'),'false');
     assert.equal(await page.locator('[data-vac-day="2027-01-01"] .vac-holiday').textContent(),'Feriado');
+    assert.equal(await page.locator('[data-vac-day="2027-01-01"]').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(225, 228, 232)');
     await page.locator('#vacNext').click();
     assert.equal(await page.locator('[data-vac-day]').count(),28);
     const februaryTraining=await page.locator('[data-vac-day][data-training="true"]').count();
     assert.equal(februaryTraining,8);
-    assert.equal(decemberTraining+januaryTraining+februaryTraining,25);
+    assert.equal(decemberTraining+januaryTraining+februaryTraining,23);
     assert.equal(await page.locator('[data-vac-day="2027-02-17"]').getAttribute('data-training'),'false');
     assert.equal(await page.locator('[data-vac-day="2027-02-20"]').getAttribute('data-training'),'false');
     await page.locator('[data-vac-day="2027-02-16"]').click();
@@ -280,7 +296,7 @@ async function browserTests(){
     assert.equal(await page.locator('.vac-aliases').count(),0);
     assert.equal(errors.length,0,errors.join('\n'));
     assert.ok(saveCalls>=6);
-    console.log('PASS actual app: 25 Tue/Thu training dates excluding holidays, no duplicated real events, availability per training, two-tap edits, errors/retry, ranges, pagination, apodos, filters, leap day, session reuse and mobile/desktop layout.');
+    console.log('PASS actual app: 23 training dates, gray holidays plus Dec 24/31, preserved editable availability, no duplicate events, two-tap edits, errors/retry, ranges, pagination, filters and mobile/desktop layout.');
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 (async()=>{await databaseTests();await browserTests();})().catch(error=>{console.error(error);process.exitCode=1;});
