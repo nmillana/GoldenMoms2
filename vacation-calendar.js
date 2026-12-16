@@ -41,7 +41,26 @@
     players.forEach(player => result[map.get(key(player.id, day))?.status || 'unknown'].push(player));
     return result;
   }
-  const eventsOn = day => state.events.filter(event => event.day === day && (state.team === 'all' || event.team === state.team || event.team === 'Golden Moms'));
+  // National holidays within this calendar's December-February season.
+  // Verified 2026-12-16: gob.cl/noticias/feriados-2026-revisa-cuantos-habra-y-cuales-son-irrenunciables/
+  // January 2 exception: bcn.cl/leychile/navegar?i=1098384 (Law 20.983).
+  function summerHoliday(day){
+    const fixed = { '12-08': 'Inmaculada Concepción', '12-25': 'Navidad', '01-01': 'Año Nuevo' };
+    if(fixed[day.slice(5)]) return fixed[day.slice(5)];
+    if(day.slice(5) === '01-02' && date(day.slice(0, 4) + '-01-01').getUTCDay() === 0) return 'Feriado de Año Nuevo';
+    return '';
+  }
+  function isTrainingDay(day){
+    const weekday = date(day).getUTCDay();
+    return (weekday === 2 || weekday === 4) && !summerHoliday(day);
+  }
+  function eventsOn(day){
+    const actual = state.events.filter(event => event.day === day && (state.team === 'all' || event.team === state.team || event.team === 'Golden Moms'));
+    if(isTrainingDay(day) && !actual.some(event => event.type === 'TRAIN')){
+      return [{ id: 'summer-training-' + day, day, title: 'Entrenamiento por evaluar', type: 'TRAIN', planned: true }, ...actual];
+    }
+    return actual;
+  }
   const eventText = event => event.type === 'TRAIN' ? 'Entreno' : event.type === 'MATCH' ? (/amistoso/i.test(event.title || '') ? 'Amistoso' : 'Partido') : 'Evento';
 
   function client(){
@@ -108,23 +127,26 @@
         ${['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(day => `<span class="vac-weekday">${day}</span>`).join('')}
         ${Array.from({ length: padding }, () => '<span class="vac-empty" aria-hidden="true"></span>').join('')}
         ${list.map(day => {
-          const total = counts(day, players, map), mine = state.ready ? (map.get(key(state.owner, day))?.status || 'unknown') : 'unknown', events = eventsOn(day);
+          const total = counts(day, players, map), mine = state.ready ? (map.get(key(state.owner, day))?.status || 'unknown') : 'unknown', events = eventsOn(day), holiday = summerHoliday(day);
           const description = state.ready ? `${total.available.length} disponibles, ${total.vacation.length} no disponibles, ${total.unknown.length} sin responder` : 'Disponibilidad aún no cargada';
-          return `<button type="button" class="vac-day vac-${mine} ${state.selected === day ? 'is-selected' : ''} ${events.length ? 'has-event' : ''}" data-vac-day="${day}" aria-pressed="${state.selected === day}" aria-haspopup="dialog" aria-label="${h(label(day, true))}. Mi estado: ${h(STATUS[mine])}. ${h(description)}. Toca para cambiar tu disponibilidad." ${state.saving ? 'disabled' : ''}>
+          const context = holiday ? `Feriado: ${holiday}. ` : isTrainingDay(day) ? 'Entrenamiento. ' : '';
+          return `<button type="button" class="vac-day vac-${mine} ${state.selected === day ? 'is-selected' : ''} ${events.length ? 'has-event' : ''} ${isTrainingDay(day) ? 'has-training' : ''}" data-vac-day="${day}" data-training="${isTrainingDay(day)}" aria-pressed="${state.selected === day}" aria-haspopup="dialog" aria-label="${h(label(day, true))}. ${h(context)}Mi estado: ${h(STATUS[mine])}. ${h(description)}. Toca para cambiar tu disponibilidad." ${state.saving ? 'disabled' : ''}>
             <span class="vac-day-number">${Number(day.slice(8))}</span>
+            ${holiday ? `<span class="vac-holiday" title="${h(holiday)}">Feriado</span>` : ''}
             ${events.slice(0, 1).map(event => `<span class="vac-event ${event.type === 'TRAIN' ? 'is-training' : ''}" title="${h(event.title)}">${h(eventText(event))}${events.length > 1 ? ' +' + (events.length - 1) : ''}</span>`).join('')}
             <span class="vac-day-count">${state.ready ? total.available.length + ' disp.' : '—'}</span>
             ${state.ready && total.vacation.length ? `<small>${total.vacation.length} no disp.</small>` : ''}
           </button>`;
         }).join('')}
         ${Array.from({ length: (7 - (padding + list.length) % 7) % 7 }, () => '<span class="vac-empty" aria-hidden="true"></span>').join('')}
-      </div><p class="vac-help">Toca un día para marcarlo como disponible o no disponible. El color muestra tu respuesta guardada.</p>
+      </div><p class="vac-training-note">Martes y jueves: <strong>${list.filter(isTrainingDay).length} fechas para evaluar entrenamiento</strong>. Se excluyen feriados nacionales.</p><p class="vac-help">Toca un día para marcarlo como disponible o no disponible. El color muestra tu respuesta guardada.</p>
     </section>`;
   }
   function selectedDay(){
     if(!state.ready) return '';
     const total = counts(state.selected), all = roster().length;
     return `<section class="vac-card vac-detail" aria-labelledby="vacDayTitle"><span class="vac-eyebrow">DISPONIBILIDAD DEL EQUIPO</span><h3 id="vacDayTitle">${h(label(state.selected, true))}</h3>
+      ${summerHoliday(state.selected) ? `<p class="vac-holiday-detail">Feriado nacional · ${h(summerHoliday(state.selected))}</p>` : ''}
       ${eventsOn(state.selected).map(event => `<div class="vac-event-detail ${event.type === 'TRAIN' ? 'is-training' : ''}">${h(event.title || eventText(event))}</div>`).join('')}
       <div class="vac-big-count"><strong>${total.available.length}</strong><span>disponibles de ${all} jugadoras</span></div>
       <div class="vac-bar" role="img" aria-label="${total.available.length} disponibles, ${total.vacation.length} no disponibles, ${total.unknown.length} sin responder">${['available', 'vacation', 'unknown'].map(status => `<span class="vac-${status}" style="width:${all ? 100 * total[status].length / all : 0}%"></span>`).join('')}</div>
@@ -134,9 +156,12 @@
   function quickEditor(){
     const mine = rowMap().get(key(state.owner, state.selected))?.status || 'unknown';
     const eligible = state.ready && state.players.some(player => String(player.id) === state.owner);
+    const total = counts(state.selected);
+    const training = eventsOn(state.selected).some(event => event.type === 'TRAIN');
     return `<dialog id="vacDayDialog" class="vac-day-dialog" aria-labelledby="vacQuickTitle" aria-describedby="vacQuickHint" aria-busy="${state.saving}">
       <div class="vac-quick-head"><span>MI DISPONIBILIDAD · ${h(alias(current() || {}))}</span><button type="button" id="vacQuickClose" aria-label="Cerrar" ${state.saving ? 'disabled' : ''}>×</button></div>
       <h3 id="vacQuickTitle">${h(label(state.selected, true))}</h3>
+      ${training ? `<p class="vac-quick-training"><strong>Entrenamiento</strong>${state.ready ? `<span>${total.available.length} disponibles · ${total.vacation.length} no disponibles · ${total.unknown.length} sin responder</span>` : ''}</p>` : ''}
       <p id="vacQuickHint">Elige tu respuesta. Se guarda al tocar el botón.</p>
       <p class="vac-current-status">Ahora: <strong>${h(STATUS[mine])}</strong></p>
       <div class="vac-quick-actions">
@@ -188,7 +213,7 @@
       <div class="vac-toolbar"><label>Temporada<select class="input" id="vacYear" ${state.loading || state.saving ? 'disabled' : ''}>${[defaultYear - 1, defaultYear, defaultYear + 1].map(year => `<option value="${year}" ${state.year === year ? 'selected' : ''}>Dic ${year} – feb ${year + 1}</option>`).join('')}</select></label>
       <label>Equipo<select class="input" id="vacTeam"><option value="all">Todas las jugadoras</option>${['Golden Moms', 'Dreams', 'Power'].map(team => `<option ${state.team === team ? 'selected' : ''}>${team}</option>`).join('')}</select></label>
       <button class="btn" id="vacRefresh" type="button" ${state.loading || state.saving ? 'disabled' : ''}>Actualizar</button></div>
-      <div class="vac-legend">${Object.entries(STATUS).map(([status, text]) => `<span><i class="vac-dot vac-${status}"></i>${text}</span>`).join('')}<span><i class="vac-dot vac-event-dot"></i>Evento Golden</span></div>
+      <div class="vac-legend">${Object.entries(STATUS).map(([status, text]) => `<span><i class="vac-dot vac-${status}"></i>${text}</span>`).join('')}<span><i class="vac-dot vac-training-dot"></i>Entrenamiento</span><span><i class="vac-dot vac-event-dot"></i>Evento Golden</span></div>
       <div id="vacFeedback" aria-live="polite">${state.error ? `<p class="vac-message vac-error" role="alert">${h(state.error)}</p>` : ''}${state.notice ? `<p class="vac-message vac-success">${h(state.notice)}</p>` : ''}${state.loading ? '<p class="vac-message" role="status">Actualizando calendario…</p>' : ''}</div>
       <div class="vac-calendar-layout">${calendar()}${selectedDay()}</div>${editor()}${overview()}</div>${quickEditor()}`;
     bind(host);
