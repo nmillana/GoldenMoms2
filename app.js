@@ -1187,7 +1187,7 @@ document.getElementById('btnNewPlayer').addEventListener('click', ()=>openPlayer
 /* ═══════════════════════════════════════════════════════════
    ROUTING
    ══════════════════════════════════════════════════════════ */
-const MAIN_VIEWS = ['dash','events','roster','fitness','stats','fees'];
+const MAIN_VIEWS = ['dash','events','roster','fitness','vacations','stats','fees'];
 function normalizeMainView(v){ return MAIN_VIEWS.includes(v) ? v : 'dash'; }
 function showView(v){
   v = normalizeMainView(v);
@@ -1205,6 +1205,7 @@ function showView(v){
   if(v==='events')  renderMonth();
   if(v==='roster')  renderRoster(currentRosterFilter);
   if(v==='fitness' && window.renderFitnessChallenge) window.renderFitnessChallenge();
+  if(v==='vacations') window.GoldenVacations?.render();
   if(v==='stats')   renderStats();
   if(v==='fees'){
     if(checkTreasAuth()){
@@ -4399,6 +4400,7 @@ function showLogoutMenu() {
     clearSession();
     clearTreasAuth();
     window.GoldenFitness?.clearSession?.();
+    window.GoldenVacations?.clear();
     if(supa?.auth) supa.auth.signOut().catch(() => {});
     document.getElementById('loginUser').value='';
     document.getElementById('loginPwd').value='';

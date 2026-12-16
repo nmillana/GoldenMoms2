@@ -1,10 +1,11 @@
-const CACHE_NAME = 'gm-shell-v47';
+const CACHE_NAME = 'gm-shell-v48';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=20260803-1',
-  './app.js?v=20260812-1',
+  './styles.css?v=20261216-1',
+  './app.js?v=20261216-1',
   './fitness-challenge.js?v=20260807-1',
+  './vacation-planner.js?v=20261216-1',
   './treasury-redesign.js?v=20260729-8',
   './torneo-wonder-moms.js?v=20261021-1',
   './manifest.webmanifest',

@@ -3,6 +3,64 @@
    ═══════════════════════════════════════════════════════ */
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Nunito+Sans:wght@300;400;500;600&display=swap');
 
+/* Vacation planner: all rules are scoped to the new panel. */
+.vac-planner { display:grid; gap:20px; padding-bottom:24px; }
+.vac-header { background:linear-gradient(120deg,#123c32,#245644); color:#fff; border-radius:20px; padding:28px; }
+.vac-eyebrow { font-size:11px; letter-spacing:.14em; font-weight:800; color:#c7e4af; }
+.vac-header h2 { font-family:var(--font-head); font-size:clamp(24px,4vw,32px); margin:6px 0; line-height:1.2; }
+.vac-header p { color:#dfebe4; }
+.vac-toolbar { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; }
+.vac-toolbar label { display:grid; gap:5px; font-size:12px; font-weight:700; flex:1 1 180px; }
+.vac-toolbar .input { width:100%; min-height:44px; }
+.vac-toolbar .btn { min-height:44px; }
+.vac-card { border:1px solid var(--line); border-radius:18px; padding:22px; background:var(--surface); box-shadow:var(--sh-1); }
+.vac-card h3 { font:800 19px var(--font-head); }
+.vac-card-head { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+.vac-card-head p,.vac-help { color:#536273; font-size:13px; }
+.vac-help { margin-bottom:18px; }
+.vac-my-weeks { display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:10px; }
+.vac-week-edit { display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:12px; border:1px solid #d5dce4; font-weight:700; font-size:13px; }
+.vac-week-edit>span { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.vac-week-edit small { font-size:10px; font-weight:600; }
+.vac-week-edit select { min-height:44px; width:100%; background:#fff; color:var(--ink); border:1px solid #bdc8d3; border-radius:8px; padding:8px; font:inherit; }
+.vac-planner .vac-available { color:#216239; background:#edf8ef; border-color:#b8dbbf; }
+.vac-planner .vac-unavailable { color:#943d3d; background:#fff1f0; border-color:#e9bfbc; }
+.vac-planner .vac-unknown { color:#526174; background:#f3f5f8; border-color:#d5dce4; }
+.vac-save { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+.vac-save>span { font-size:12px; color:#536273; }
+.vac-planner .btn { min-height:44px; white-space:normal; }
+.vac-planner button:disabled { opacity:.55; cursor:default; }
+.vac-planner :is(button,select,input,summary):focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+.vac-summary { display:grid; gap:10px; }
+.vac-summary-week { border:1px solid var(--line-2); border-radius:12px; overflow:hidden; }
+.vac-summary-week summary { padding:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; list-style:none; }
+.vac-summary-week summary::-webkit-details-marker { display:none; }
+.vac-range { font-weight:800; min-width:135px; }
+.vac-range::before { content:'▸'; margin-right:8px; color:#536273; }
+.vac-summary-week[open] .vac-range::before { content:'▾'; }
+.vac-totals { display:flex; flex-wrap:wrap; gap:6px; }
+.vac-tag { display:inline-block; padding:5px 9px; border-radius:8px; font-size:12px; font-weight:700; }
+.vac-names { border-top:1px solid var(--line); padding:16px; display:grid; gap:14px; grid-template-columns:repeat(3,minmax(0,1fr)); font-size:13px; }
+.vac-names strong { display:block; margin-bottom:4px; }
+.vac-names p { color:#536273; overflow-wrap:anywhere; }
+.vac-message { border-radius:10px; padding:14px; background:var(--blue-pale); color:#304c76; font-size:14px; }
+.vac-message.vac-error { color:#943d3d; background:#fff1f0; }
+.vac-message.vac-success { color:#216239; background:#edf8ef; }
+#vacFeedback:empty { display:none; }
+.vac-auth { display:grid; gap:12px; max-width:480px; }
+.vac-auth .input { width:100%; min-height:44px; }
+@media(max-width:600px) {
+  .vac-planner { gap:14px; }
+  .vac-header { padding:22px 18px; }
+  .vac-card { padding:16px; }
+  .vac-toolbar label { flex-basis:100%; }
+  .vac-my-weeks { grid-template-columns:1fr; }
+  .vac-summary-week summary { align-items:flex-start; flex-direction:column; gap:8px; }
+  .vac-names { grid-template-columns:1fr; }
+  .vac-save { position:sticky; bottom:8px; padding:12px; background:#fff; border:1px solid var(--line-2); border-radius:12px; box-shadow:var(--sh-2); z-index:1; }
+  .vac-save .btn { width:100%; }
+}
+
 :root {
   /* Fondo y superficies — todo muy claro */
   --bg:        #f6f8fb;

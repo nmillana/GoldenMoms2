@@ -33,7 +33,7 @@ body.auth-loading>.toast{visibility:hidden}
 </style>
 
 <script defer src="https://unpkg.com/@supabase/supabase-js@2"></script>
-  <link rel="stylesheet" href="styles.css?v=20260803-1">
+  <link rel="stylesheet" href="styles.css?v=20261216-1">
 </head>
 <body class="auth-loading">
 <div id="bootScreen" aria-hidden="true">
@@ -166,6 +166,7 @@ body.auth-loading>.toast{visibility:hidden}
         <option value="events">📅 Eventos</option>
         <option value="roster">👥 Plantel</option>
         <option value="fitness">💪 Desafío físico</option>
+        <option value="vacations">🏖️ Vacaciones</option>
         <option value="stats">📊 Estadísticas</option>
         <option value="fees">💰 Tesorera</option>
       </select>
@@ -174,6 +175,7 @@ body.auth-loading>.toast{visibility:hidden}
       <button class="tab" id="tab-events" data-view="events" aria-controls="v-events">Eventos</button>
       <button class="tab" id="tab-roster" data-view="roster" aria-controls="v-roster">Plantel</button>
       <button class="tab" id="tab-fitness" data-view="fitness" aria-controls="v-fitness">Desafío físico</button>
+      <button class="tab" id="tab-vacations" data-view="vacations" aria-controls="v-vacations">Vacaciones</button>
       <button class="tab" id="tab-stats" data-view="stats" aria-controls="v-stats">Estadísticas</button>
       <button class="tab" id="tab-fees" data-view="fees" aria-controls="v-fees">Tesorera</button>
     </nav>
@@ -182,6 +184,9 @@ body.auth-loading>.toast{visibility:hidden}
 
 <main id="appMain" class="container">
   <h1 class="sr-only">Golden Moms</h1>
+  <section id="v-vacations" role="tabpanel" aria-labelledby="tab-vacations" style="display:none" aria-hidden="true">
+    <div id="vacationPlanner"></div>
+  </section>
 
   <!-- ═══════════════════════════════════════════════════════
        DASHBOARD
@@ -841,8 +846,9 @@ if('serviceWorker' in navigator){
 </script>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20260812-1" defer></script>
+  <script src="app.js?v=20261216-1" defer></script>
   <script src="fitness-challenge.js?v=20260807-1" defer></script>
+  <script src="vacation-planner.js?v=20261216-1" defer></script>
   <script src="treasury-redesign.js?v=20260729-8" defer></script>
   <script src="torneo-wonder-moms.js?v=20261021-1" defer></script>
 </body>
