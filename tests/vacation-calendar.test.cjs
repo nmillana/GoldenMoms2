@@ -147,7 +147,8 @@ async function browserTests(){
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.locator('body:not(.auth-loading)').waitFor();
     await page.locator('#mobileNavSelect').selectOption('vacations');
-    await page.locator('#vacSave:enabled').waitFor();
+    await page.locator('.vac-planner[data-ready="true"]').waitFor();
+    assert.equal(await page.locator('#vacFrom').isVisible(),false);
     assert.equal(await page.locator('[data-vac-day]').count(),31);
     assert.deepEqual([...pages].sort((a,b)=>a-b),[0,1000,2000]);
     assert.equal(await page.locator('#vacationPlanner input[type=password]').count(),0);
@@ -155,34 +156,62 @@ async function browserTests(){
     await page.locator('#vacNext').click();await page.locator('#vacNext').click();
     assert.equal(await page.locator('[data-vac-day]').count(),28);
     await page.locator('[data-vac-day="2027-02-18"]').click();
+    await page.locator('#vacDayDialog').waitFor();
+    assert.equal(await page.locator('#vacDayUnavailable').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#vacDayAvailable').getAttribute('aria-pressed'),'false');
+    assert.match(await page.locator('#vacQuickTitle').textContent(),/18.*febrero/);
+    assert.match(await page.locator('.vac-quick-head').textContent(),/Fabi/);
     assert.match(await page.locator('.vac-big-count').textContent(),/18.*24/);
     assert.equal(await page.locator('[data-vac-day="2027-02-18"] .vac-event').textContent(),'Entreno');
     assert.equal(await page.locator('[data-vac-day="2027-02-20"] .vac-event').textContent(),'Amistoso');
     assert.match(await page.locator('.vac-ranges').textContent(),/Fabi.*15 feb.*22 feb/);
     assert.equal(await page.locator('#vacationPlanner img').count(),0);
-    if(process.env.VAC_SCREENSHOT)await page.screenshot({path:process.env.VAC_SCREENSHOT,fullPage:true});
+    if(process.env.VAC_SCREENSHOT)await page.screenshot({path:process.env.VAC_SCREENSHOT,fullPage:false});
+    // Closing or pressing Escape never changes a response.
+    const beforeClose=saveCalls;
+    await page.locator('#vacQuickClose').click();
+    await page.locator('[data-vac-day="2027-02-18"]').click();
+    await page.keyboard.press('Escape');
+    assert.equal(saveCalls,beforeClose);
+    assert.equal(await page.locator('#vacDayDialog').isVisible(),false);
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.vacDay),'2027-02-18');
     const cata=JSON.stringify(rows.filter(row=>row.player_id===ids[1]));
     await page.locator('[data-vac-day="2027-02-23"]').click();
-    await page.locator('#vacSave').click();await page.locator('.vac-success').waitFor();
+    await page.locator('#vacDayUnavailable').click();await page.locator('.vac-success').waitFor();
+    assert.equal(await page.locator('#vacDayDialog').isVisible(),false);
+    assert.equal(await page.locator('#vacFrom').isVisible(),false);
     assert.deepEqual(lastChanges,[{day:'2027-02-23',status:'vacation'}]);
+    assert.match(await page.locator('[data-vac-day="2027-02-23"]').getAttribute('class'),/vac-vacation/);
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.vacDay),'2027-02-23');
     assert.equal(JSON.stringify(rows.filter(row=>row.player_id===ids[1])),cata);
+    // Switching back is also exactly two taps, with no separate Save step.
+    await page.locator('[data-vac-day="2027-02-23"]').click();
+    await page.locator('#vacDayAvailable').click();await page.locator('.vac-success').waitFor();
+    assert.deepEqual(lastChanges,[{day:'2027-02-23',status:'available'}]);
+    assert.match(await page.locator('[data-vac-day="2027-02-23"]').getAttribute('class'),/vac-available/);
+    await page.locator('[data-vac-day="2027-02-23"]').click();
+    await page.locator('#vacDayUnavailable').click();await page.locator('.vac-success').waitFor();
     // A range crossing New Year saves precisely its four days.
+    await page.locator('#vacRangeDetails summary').click();
     await page.locator('#vacFrom').fill('2026-12-30');await page.locator('#vacFrom').dispatchEvent('change');
     await page.locator('#vacTo').fill('2027-01-02');await page.locator('#vacTo').dispatchEvent('change');
     await page.locator('#vacSave').click();await page.locator('.vac-success').waitFor();
     assert.deepEqual(lastChanges.map(row=>row.day),['2026-12-30','2026-12-31','2027-01-01','2027-01-02']);
     // Unknown removes one day, monthly confirmation fills it without erasing vacation.
-    await page.locator('[data-vac-day="2027-02-24"]').click();await page.locator('#vacStatus').selectOption('unknown');
-    await page.locator('#vacSave').click();await page.locator('.vac-success').waitFor();
+    await page.locator('[data-vac-day="2027-02-24"]').click();await page.locator('#vacQuickReset').click();await page.locator('.vac-success').waitFor();
+    await page.locator('#vacMonthOptions summary').click();
     await page.locator('#vacFill').click();await page.locator('.vac-success').waitFor();
     assert.deepEqual(lastChanges,[{day:'2027-02-24',status:'available'}]);
     assert.equal(rows.find(row=>row.player_id===ids[0]&&row.day==='2027-02-23').status,'vacation');
-    fail=true;await page.locator('[data-vac-day="2027-02-25"]').click();await page.locator('#vacStatus').selectOption('vacation');
-    await page.locator('#vacSave').click();await page.locator('.vac-error').waitFor();
+    fail=true;await page.locator('[data-vac-day="2027-02-25"]').click();
+    await page.locator('#vacDayUnavailable').click();await page.locator('#vacDayDialog .vac-error').waitFor();
+    assert.equal(await page.locator('#vacDayDialog').isVisible(),true);
     assert.equal(await page.locator('.vac-success').count(),0);
     assert.equal(await page.locator('#vacFrom').inputValue(),'2027-02-25');
     assert.equal(rows.find(row=>row.player_id===ids[0]&&row.day==='2027-02-25').status,'available');
-    fail=false;await page.locator('#vacSave').click();await page.locator('.vac-success').waitFor();
+    assert.match(await page.locator('[data-vac-day="2027-02-25"]').getAttribute('class'),/vac-available/);
+    fail=false;await page.locator('#vacDayUnavailable').click();await page.locator('.vac-success').waitFor();
+    assert.equal(await page.locator('#vacDayDialog').isVisible(),false);
     await page.locator('#vacTeam').selectOption('Power');
     assert.match(await page.locator('.vac-big-count').textContent(),/12/);
     await page.locator('#vacTeam').selectOption('all');
@@ -190,7 +219,7 @@ async function browserTests(){
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('.vac-planner,.vac-roster,.vac-matrix,.vac-table-scroll,#v-vacations,main')].map(node=>({element:node.id||node.className,width:node.getBoundingClientRect().width,scroll:node.scrollWidth,min:getComputedStyle(node).minWidth,max:getComputedStyle(node).maxWidth,grid:getComputedStyle(node).gridTemplateColumns})))));
     assert.equal(await page.locator('.vac-table-scroll').evaluate(node=>node.scrollWidth>node.clientWidth),true);
     await page.setViewportSize({width:1280,height:900});
-    await page.locator('#tab-dash').click();await page.locator('#tab-vacations').click();await page.locator('#vacSave:enabled').waitFor();
+    await page.locator('#tab-dash').click();await page.locator('#tab-vacations').click();await page.locator('.vac-planner[data-ready="true"]').waitFor();
     assert.equal(await page.locator('#v-vacations').getAttribute('aria-hidden'),'false');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     // Genuine Supabase session fallback requires no extra form either.
@@ -198,13 +227,22 @@ async function browserTests(){
     await page.evaluate(()=>GoldenVacations.render());
     assert.equal(await page.locator('#vacSave').isEnabled(),true);
     assert.equal(await page.locator('#vacationPlanner input[type=password]').count(),0);
-    await page.locator('#vacYear').selectOption('2027');await page.locator('#vacSave:enabled').waitFor();
+    // Desktop uses the same two-tap flow and restores keyboard focus.
+    await page.locator('[data-vac-day="2027-02-26"]').click();
+    await page.locator('#vacDayUnavailable').click();await page.locator('.vac-success').waitFor();
+    assert.equal(await page.locator('#vacDayDialog').isVisible(),false);
+    assert.deepEqual(lastChanges,[{day:'2027-02-26',status:'vacation'}]);
+    await page.locator('#vacYear').selectOption('2027');await page.locator('.vac-planner[data-ready="true"]').waitFor();
     await page.locator('#vacNext').click();await page.locator('#vacNext').click();
     assert.equal(await page.locator('[data-vac-day]').count(),29);
     missing=true;await page.evaluate(()=>GoldenVacations.render());
-    assert.match(await page.locator('.vac-error').textContent(),/Falta activar/);
+    assert.match(await page.locator('.vac-planner .vac-error').textContent(),/Falta activar/);
     assert.equal(await page.locator('#vacSave').isEnabled(),false);
     assert.equal(await page.locator('.vac-big-count').count(),0);
+    await page.locator('[data-vac-day="2028-02-18"]').click();
+    assert.equal(await page.locator('#vacDayAvailable').isEnabled(),false);
+    assert.equal(await page.locator('#vacDayUnavailable').isEnabled(),false);
+    await page.locator('#vacQuickClose').click();
     missing=false;identity=ids[1];await page.evaluate(()=>GoldenVacations.render());
     assert.equal(await page.locator('#vacSave').isEnabled(),false);
     assert.equal(await page.locator('#vacationPlanner input[type=password]').count(),0);
@@ -212,7 +250,7 @@ async function browserTests(){
     assert.equal(await page.locator('.vac-aliases').count(),0);
     assert.equal(errors.length,0,errors.join('\n'));
     assert.ok(saveCalls>=6);
-    console.log('PASS actual app: monthly grid, 2160 paginated answers, single days/ranges, apodos, saved counts, real event dates, errors, filters, leap day, no second login, logout and mobile/desktop layout.');
+    console.log('PASS actual app: two-tap day edits and immediate save, current-state highlight, cancel/Escape, error/retry, secondary ranges, pagination, apodos, events, filters, leap day, session reuse, logout and mobile/desktop layout.');
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 (async()=>{await databaseTests();await browserTests();})().catch(error=>{console.error(error);process.exitCode=1;});

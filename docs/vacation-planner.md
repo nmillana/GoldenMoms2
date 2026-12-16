@@ -4,7 +4,9 @@ La pestaña **Vacaciones** usa el runtime actual de Golden (`index.html`, `app.j
 
 Cada temporada cubre diciembre a febrero en un calendario mensual, de lunes a domingo. Cada jugadora puede marcar un día o un rango exacto, incluso cruzando de mes. La vista usa azul marino, lima para disponibilidad y coral para vacaciones, siguiendo las referencias entregadas.
 
-Al tocar una fecha se ven los conteos y los apodos agrupados por **Disponible**, **De vacaciones** y **Sin responder**. Solo las respuestas guardadas alimentan los totales. Se pueden confirmar los días pendientes del mes como disponibles sin sobrescribir vacaciones. Abajo se muestran los rangos por apodo y una tabla diaria desplegable. El nombre se obtiene de la cuenta que ingresó; no se elige otra jugadora para guardar.
+El flujo principal es **tocar un día y tocar Disponible o No disponible**. Se abre un panel sobre el calendario con la fecha, el apodo y la respuesta actual. Al elegir una opción se guarda ese único día, se cierra el panel y se actualizan el color y los conteos. No hace falta rellenar fechas ni pulsar otro botón de guardar. Si falla la conexión, el panel queda abierto para reintentar y conserva la respuesta anterior. Se puede cerrar sin cambiar nada o dejar la fecha sin responder.
+
+Los conteos y los apodos del equipo se agrupan por **Disponible**, **No disponible** y **Sin responder**. Solo las respuestas guardadas alimentan los totales. Las opciones para marcar un rango o confirmar días pendientes del mes están plegadas como acciones secundarias; conservan los días ya marcados como no disponibles. El estado interno `vacation` se mantiene para no cambiar el esquema ni las respuestas existentes. Abajo se muestran los rangos por apodo y una tabla diaria desplegable.
 
 El calendario muestra los entrenamientos y partidos reales de `events`, con la fecha local de Santiago. No inventa horarios, amistosos ni cupos suficientes para jugar. Se puede filtrar el plantel por equipo; los datos se actualizan al abrir la pestaña o pulsar **Actualizar**. Las respuestas se leen con paginación para no truncar los conteos al límite de 1000 filas de Supabase.
 

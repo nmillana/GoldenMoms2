@@ -80,5 +80,31 @@
 .vac-planner .vac-error {background:#fff0ec;color:#913b30;}
 .vac-planner .vac-success {background:#effbdc;color:#345d14;}
 .vac-planner #vacFeedback:empty {display:none;}
+.vac-planner .vac-secondary-option {margin-top:12px;border-top:1px solid #e5ebf2;padding-top:12px;}
+.vac-planner .vac-secondary-option>summary {cursor:pointer;font-weight:800;font-size:13px;min-height:32px;color:#254d7c;}
+body.vac-day-open {overflow:hidden;}
+#v-vacations .vac-day-dialog {width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;margin:auto;border:0;border-radius:22px;padding:24px;background:#fff;color:#102342;box-shadow:0 20px 80px #06172f50;font-family:var(--font-body);}
+#v-vacations .vac-day-dialog::backdrop {background:#0b1c3a99;}
+.vac-day-dialog .vac-quick-head {display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#52637b;}
+.vac-day-dialog .vac-quick-head>span {overflow-wrap:anywhere;}
+.vac-day-dialog .vac-quick-head button {min-width:44px;min-height:44px;background:#f0f3f7;color:#233f62;font-size:27px;border:0;border-radius:50%;flex-shrink:0;}
+.vac-day-dialog h3 {font:900 25px/1.25 var(--font-head);margin:12px 0 8px;}
+.vac-day-dialog h3::first-letter {text-transform:uppercase;}
+.vac-day-dialog #vacQuickHint {font-size:13px;color:#52637b;}
+.vac-day-dialog .vac-current-status {font-size:12px;margin:16px 0;padding:10px 12px;background:#f2f5f9;border-radius:9px;}
+.vac-day-dialog .vac-quick-actions {display:grid;gap:12px;}
+.vac-day-dialog .vac-quick-choice {display:flex;align-items:center;gap:15px;text-align:left;min-height:80px;padding:14px 18px;border:2px solid transparent;border-radius:14px;color:#102342;font:800 19px var(--font-head);}
+.vac-day-dialog .vac-quick-choice>span:first-child {font-size:29px;width:30px;text-align:center;}
+.vac-day-dialog .vac-quick-choice small {display:block;font:400 12px var(--font-body);margin-top:2px;}
+.vac-day-dialog .vac-available {background:#d4f7a9;}
+.vac-day-dialog .vac-vacation {background:#ffd4cc;}
+.vac-day-dialog .vac-quick-choice[aria-pressed="true"] {border-color:#183c65;box-shadow:0 0 0 1px #183c65;}
+.vac-day-dialog .vac-quick-reset {display:block;margin:12px auto 0;min-height:44px;padding:8px 12px;border:0;background:none;text-decoration:underline;color:#52637b;font-size:12px;}
+.vac-day-dialog .vac-quick-feedback {font-size:13px;color:#52637b;margin-top:12px;}
+.vac-day-dialog .vac-quick-feedback:empty {display:none;}
+.vac-day-dialog .vac-error {padding:12px;border-radius:9px;background:#fff0ec;color:#913b30;}
+.vac-day-dialog button:disabled {opacity:.55;cursor:default;}
+.vac-day-dialog button:focus-visible {outline:3px solid #2575e6;outline-offset:3px;}
+@media(max-width:600px){#v-vacations .vac-day-dialog {position:fixed;inset:auto 0 0;width:100%;max-width:100%;max-height:90dvh;margin:0;border-radius:24px 24px 0 0;padding:20px 20px max(24px,env(safe-area-inset-bottom));}}
 @media(max-width:860px){.vac-planner .vac-calendar-layout{grid-template-columns:1fr;}.vac-planner .vac-editor fieldset{grid-template-columns:1fr 1fr;}.vac-planner .vac-day{min-height:82px;}}
 @media(max-width:420px){.vac-planner{gap:14px;}.vac-planner .vac-card{padding:16px;}.vac-planner .vac-calendar{padding:0;}.vac-planner .vac-grid{gap:3px;padding:8px;}.vac-planner .vac-day{min-height:76px;border-radius:7px;}.vac-planner .vac-day-number{font-size:19px;}.vac-planner .vac-day-count{font-size:9px;}.vac-planner .vac-day small{font-size:9px;}.vac-planner .vac-event{font-size:8px;padding:1px 2px;}.vac-planner .vac-toolbar label{flex-basis:140px;}.vac-planner .vac-legend{gap:8px 12px;font-size:11px;}.vac-planner .vac-range-row>strong{width:80px;}.vac-planner .vac-editor .btn.p{width:100%;}}
